@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>OpenCV.js 顔検出テスト</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        img, canvas { max-width: 100%; border: 1px solid #ccc; margin-top: 10px; }
+    </style>
+    <script>
+        var cv = {
+            onRuntimeInitialized: () => {
+                document.getElementById('status').textContent = '準備完了。画像を選択してください。';
+                document.getElementById('image-input').disabled = false;
+            }
+        };
+    </script>
+    <script async src="lib/opencv.js"></script>
+</head>
+<body>
+    <h1>OpenCV.js 顔検出テスト</h1>
+    <p id="status">OpenCV.jsを読み込んでいます...</p>
+    <hr>
+    <input type="file" id="image-input" accept="image/*" disabled>
+    
+    <h2>元の画像</h2>
+    <img id="src-image" alt="元の画像">
+    
+    <h2>検出結果</h2>
+    <canvas id="output-canvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
